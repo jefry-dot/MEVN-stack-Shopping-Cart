@@ -1,0 +1,188 @@
+### MEVN Shopping Cart API Examples
+### Bisa digunakan dengan REST Client extension di VS Code
+
+### Variables
+@baseUrl = http://localhost:5000/api
+@token = YOUR_TOKEN_HERE
+
+###############################################
+### AUTH ENDPOINTS
+###############################################
+
+### 1. Register User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "test123"
+}
+
+### 2. Login (Copy token dari response)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+### 3. Get Current User Profile
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### 4. Update Profile
+PUT {{baseUrl}}/auth/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Updated Name",
+  "phone": "1234567890",
+  "address": {
+    "street": "123 Main St",
+    "city": "New York",
+    "state": "NY",
+    "zipCode": "10001",
+    "country": "USA"
+  }
+}
+
+###############################################
+### PRODUCT ENDPOINTS
+###############################################
+
+### 5. Get All Products
+GET {{baseUrl}}/products
+
+### 6. Get Products by Category
+GET {{baseUrl}}/products?category=Electronics
+
+### 7. Search Products
+GET {{baseUrl}}/products?search=laptop
+
+### 8. Get Products with Price Range
+GET {{baseUrl}}/products?minPrice=100&maxPrice=1000
+
+### 9. Get Single Product
+GET {{baseUrl}}/products/PRODUCT_ID_HERE
+
+### 10. Create Product (Admin Only)
+POST {{baseUrl}}/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Gaming Mouse",
+  "description": "RGB gaming mouse with 16000 DPI",
+  "price": 79.99,
+  "category": "Electronics",
+  "stock": 25,
+  "image": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=500"
+}
+
+### 11. Update Product (Admin Only)
+PUT {{baseUrl}}/products/PRODUCT_ID_HERE
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Gaming Mouse Pro",
+  "price": 89.99,
+  "stock": 30
+}
+
+### 12. Delete Product (Admin Only)
+DELETE {{baseUrl}}/products/PRODUCT_ID_HERE
+Authorization: Bearer {{token}}
+
+###############################################
+### ORDER ENDPOINTS
+###############################################
+
+### 13. Create Order
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "orderItems": [
+    {
+      "product": "PRODUCT_ID_HERE",
+      "name": "Product Name",
+      "quantity": 2,
+      "price": 99.99,
+      "image": "https://via.placeholder.com/300"
+    }
+  ],
+  "shippingAddress": {
+    "street": "123 Main St",
+    "city": "New York",
+    "state": "NY",
+    "zipCode": "10001",
+    "country": "USA"
+  },
+  "paymentMethod": "Credit Card",
+  "taxPrice": 20.00,
+  "shippingPrice": 10.00,
+  "totalPrice": 229.98
+}
+
+### 14. Get My Orders
+GET {{baseUrl}}/orders/myorders
+Authorization: Bearer {{token}}
+
+### 15. Get Order by ID
+GET {{baseUrl}}/orders/ORDER_ID_HERE
+Authorization: Bearer {{token}}
+
+### 16. Update Order to Paid
+PUT {{baseUrl}}/orders/ORDER_ID_HERE/pay
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id": "PAYMENT_12345",
+  "status": "COMPLETED",
+  "update_time": "2024-01-01T12:00:00Z",
+  "email_address": "user@example.com"
+}
+
+### 17. Get All Orders (Admin Only)
+GET {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+
+### 18. Update Order Status (Admin Only)
+PUT {{baseUrl}}/orders/ORDER_ID_HERE/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Shipped"
+}
+
+###############################################
+### NOTES
+###############################################
+
+# Status options for orders:
+# - Pending
+# - Processing
+# - Shipped
+# - Delivered
+# - Cancelled
+
+# Payment methods:
+# - Credit Card
+# - PayPal
+# - Cash on Delivery
+
+# Product categories:
+# - Electronics
+# - Clothing
+# - Food
+# - Books
+# - Home
+# - Sports
+# - Other
